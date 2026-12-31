@@ -1,0 +1,208 @@
+/* Landing pages only: index.html and deployshield.html, loaded after styles.css.
+   Everything is scoped to body.landing so docs/, proof/ and the legal pages keep
+   the shared styles unchanged. */
+
+.landing {
+  --caught: #9a3412;        /* a regression, on light: 7.3:1 on white */
+  --caught-bg: #fff1e6;
+  --ring: var(--emerald-dark);
+  --maxw: 1180px;
+}
+.landing .nav, .landing .hero, .landing .band.dark, .landing .closing, .landing .footer { --ring: var(--emerald-light); }
+.landing :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
+.landing .btn:focus-visible { border-radius: 10px; }
+
+.landing h1, .landing h2, .landing h3 { text-wrap: balance; }
+.landing p { text-wrap: pretty; }
+.landing .nowrap { white-space: nowrap; }
+
+/* ---------- Buttons and links ---------- */
+.landing .btn-primary:hover { background: #fb923c; color: var(--navy); }
+.landing .btn-lg { font-size: 17px; padding: 17px 28px; border-radius: 10px; }
+.landing .link {
+  color: var(--emerald-dark); font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
+.landing .link:hover { text-decoration-thickness: 2px; }
+.landing .on-dark .link, .landing .hero .link { color: var(--emerald-light); }
+.landing .links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 28px; font-size: 16px; }
+
+/* ---------- Section rhythm ---------- */
+.landing .band { padding: 112px 0; }
+.landing .lead { max-width: 40em; margin-bottom: 56px; }
+.landing .lead h2, .landing .split h2 {
+  font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; font-weight: 800; letter-spacing: -0.03em;
+}
+.landing .lead p, .landing .split-copy p { margin-top: 18px; font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 36em; }
+.landing .on-dark .lead p { color: var(--on-dark-2); }
+.landing .split { display: grid; grid-template-columns: 5fr 6fr; gap: 80px; align-items: start; }
+.landing .split > * { min-width: 0; }
+
+/* ---------- Hero ---------- */
+.landing .hero { padding: 104px 0 120px; }
+.landing .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 72px; }
+.landing .hero h1 { font-size: clamp(40px, 5.1vw, 66px); line-height: 1.03; letter-spacing: -0.038em; margin: 0; }
+.landing .hero .subhead { font-size: 19px; line-height: 1.6; margin-top: 26px; max-width: 32em; }
+.landing .hero .cta { margin-top: 38px; }
+.landing .hero .hero-actions { margin-top: 0; gap: 16px; }
+.landing .hero > .wrap .hero-actions.is-plain { margin-top: 38px; }
+.landing .hero-note { margin-top: 26px; font-size: 15px; line-height: 1.6; color: var(--on-dark-2); max-width: 34em; }
+.landing .hero-note b { color: #fff; font-weight: 600; }
+
+/* ---------- Deploy report ---------- */
+.report {
+  background: #fff; color: var(--ink); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+}
+.report-label { padding: 14px 28px; background: var(--soft); color: var(--ink-2); font-size: 13.5px; font-weight: 600; }
+.report-verdict { display: flex; align-items: center; gap: 14px; padding: 24px 28px; background: var(--caught-bg); color: var(--caught); }
+.report-verdict svg { flex-shrink: 0; width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.report-verdict h2 { font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -0.025em; }
+.report-body { padding: 24px 28px 26px; }
+.report-finding { font-size: 17px; line-height: 1.5; font-weight: 600; }
+.report-prices { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; border: 1px solid var(--line); border-radius: 12px; }
+.report-prices > div { padding: 16px 18px; }
+.report-prices > div + div { border-left: 1px solid var(--line); }
+.report-prices dt { font-size: 14px; color: var(--ink-2); }
+.report-prices dd { margin-top: 4px; font-size: clamp(25px, 2.6vw, 34px); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.report-prices .is-observed dd { color: var(--caught); }
+.report-next { margin-top: 20px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.report-next b { color: var(--ink); }
+.landing .hero .report .link { color: var(--emerald-dark); --ring: var(--emerald-dark); }
+.report .links { margin-top: 18px; font-size: 15px; gap: 8px 22px; }
+
+/* The verdict settles into place once, on wide screens. Position only, never opacity:
+   it is readable from the first frame, and does not move at all for reduced motion. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .report-verdict > * { animation: verdict-settle .5s cubic-bezier(.2,.8,.2,1) .25s backwards; }
+  @keyframes verdict-settle { from { transform: translateX(14px); } to { transform: none; } }
+}
+
+/* ---------- Measured proof ---------- */
+.landing .measured { background: var(--soft); padding: 88px 0; }
+.landing .measured .split { align-items: center; }
+.landing .measured h2 { font-size: clamp(28px, 3.1vw, 40px); }
+.cases { display: grid; grid-template-columns: repeat(13, 1fr); gap: 8px; }
+.cases i { display: block; aspect-ratio: 1; border-radius: 5px; background: #a7dcc8; }
+.cases .is-bug { background: var(--orange); }
+.cases .is-miss { background: transparent; border: 2px solid #64748b; }
+.cases-key { list-style: none; display: grid; gap: 10px; margin-top: 26px; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.cases-key li { display: grid; grid-template-columns: 16px 1fr; gap: 12px; }
+.cases-key b { color: var(--ink); }
+.cases-key i { width: 16px; height: 16px; margin-top: 4px; border-radius: 4px; background: #a7dcc8; }
+.cases-key .is-bug { background: var(--orange); }
+.cases-key .is-miss { background: transparent; border: 2px solid #64748b; }
+
+/* ---------- Numbered workflow ---------- */
+.flow { list-style: none; counter-reset: flow; border-top: 1px solid var(--line); }
+.flow li {
+  counter-increment: flow; display: grid; grid-template-columns: 64px 5fr 6fr; gap: 24px; align-items: baseline;
+  padding: 38px 0; border-bottom: 1px solid var(--line);
+}
+.flow li::before { content: counter(flow); font-size: 26px; font-weight: 800; color: var(--emerald-dark); }
+.flow h3 { font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.flow p { font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+.flow p + p { margin-top: 12px; font-size: 16px; }
+
+/* ---------- Plain fact lists ---------- */
+.facts { display: grid; gap: 30px; }
+.facts h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+.facts p { margin-top: 6px; font-size: 16.5px; line-height: 1.6; color: var(--ink-2); }
+.facts--two { grid-template-columns: 1fr 1fr; gap: 44px 72px; }
+.landing .evid { gap: 72px; margin-top: 0; }
+.landing .evid h3 { font-size: 20px; font-weight: 700; padding-bottom: 14px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+.landing .evid li { font-size: 16.5px; line-height: 1.6; padding: 10px 0 10px 26px; }
+.landing .evid .yes li::before { color: var(--emerald-dark); }
+
+/* ---------- Recorded run ---------- */
+.run-video { display: block; width: 100%; height: auto; border-radius: 16px; background: #000; }
+.run-note { margin-top: 18px; font-size: 16px; color: var(--on-dark-2); }
+
+/* ---------- Gate modes (DeployShield hero) ---------- */
+.modes { background: #fff; color: var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+.modes h2 { padding: 26px 28px 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.modes section { padding: 22px 28px 26px; }
+.modes section + section { background: var(--soft); border-top: 1px solid var(--line); }
+.modes h3 { font-size: 17px; font-weight: 700; }
+.modes h3 span { font-weight: 500; color: var(--ink-2); }
+.modes ul { list-style: none; margin-top: 12px; display: grid; gap: 8px; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.modes li { padding-left: 18px; position: relative; }
+.modes li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--emerald-dark); }
+.modes li.stops { color: var(--caught); font-weight: 600; }
+.modes li.stops::before { background: var(--orange); }
+
+/* ---------- Pricing ---------- */
+.plan { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.plan-rates { display: grid; grid-template-columns: 1fr 1fr; }
+.rate { padding: 44px 44px 40px; }
+.rate + .rate { background: var(--navy); color: #fff; --ring: var(--emerald-light); }
+.rate h3 { font-size: 18px; font-weight: 700; }
+.rate .amount { margin-top: 14px; font-size: clamp(42px, 5vw, 62px); line-height: 1; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
+.rate .amount span { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink-2); }
+.rate .term { margin-top: 14px; font-size: 17px; font-weight: 600; line-height: 1.5; }
+.rate p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.rate + .rate .amount span, .rate + .rate p { color: var(--on-dark-2); }
+.rate + .rate .term { color: #fff; }
+.rate .btn { margin-top: 28px; }
+.plan-scope { padding: 40px 44px 44px; border-top: 1px solid var(--line); }
+.plan-scope h3 { font-size: 18px; font-weight: 700; }
+.plan-scope ul { list-style: none; columns: 2; column-gap: 56px; margin-top: 18px; }
+.plan-scope li { break-inside: avoid; position: relative; padding: 7px 0 7px 28px; font-size: 16px; line-height: 1.5; }
+.plan-scope li::before { content: "\2713"; position: absolute; left: 0; font-weight: 800; color: var(--emerald-dark); }
+
+/* ---------- Offer strip and closing ---------- */
+.landing .offer { border-top: 1px solid var(--line); padding: 72px 0; }
+.landing .offer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+.landing .offer h2 { font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.025em; }
+.landing .offer p { margin-top: 12px; font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 42em; }
+.landing .offer .btn { flex-shrink: 0; }
+.landing .closing { background: var(--navy); color: #fff; padding: 120px 0; }
+.landing .closing h2 { font-size: clamp(34px, 4.6vw, 58px); line-height: 1.05; font-weight: 800; letter-spacing: -0.035em; max-width: 15em; }
+.landing .closing p { margin-top: 20px; font-size: 18px; line-height: 1.6; color: var(--on-dark-2); max-width: 36em; }
+.landing .closing .small { font-size: 15.5px; }
+.landing .closing .cta, .landing .closing > .wrap > .hero-actions { margin: 34px 0 0; }
+.landing .closing .hero-actions { margin-top: 0; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 1040px) {
+  .landing .hero-grid { gap: 48px; }
+  .landing .split { gap: 48px; }
+}
+@media (max-width: 900px) {
+  .landing .hero { padding: 64px 0 76px; }
+  .landing .hero-grid, .landing .split { grid-template-columns: 1fr; gap: 48px; }
+  .landing .band { padding: 80px 0; }
+  .landing .measured { padding: 68px 0; }
+  .landing .lead { margin-bottom: 40px; }
+  .landing .flow li { grid-template-columns: 40px 1fr; gap: 10px 12px; padding: 30px 0; }
+  .landing .flow li > div { grid-column: 2; }
+  .landing .evid, .facts--two { gap: 40px; }
+  .facts--two { grid-template-columns: 1fr; }
+  .landing .offer .wrap { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .landing .closing { padding: 84px 0; }
+}
+@media (max-width: 700px) {
+  .plan-rates { grid-template-columns: 1fr; }
+  .rate, .plan-scope { padding: 32px 24px; }
+  .plan-scope ul { columns: 1; }
+  .rate .btn { display: flex; justify-content: center; white-space: normal; text-align: center; }
+}
+@media (max-width: 560px) {
+  .landing .hero h1 { font-size: 40px; line-height: 1.05; letter-spacing: -0.035em; }
+  .landing .hero .subhead { font-size: 17px; margin-top: 20px; }
+  .landing .hero .cta, .landing .hero > .wrap .hero-actions.is-plain { margin-top: 30px; }
+  .landing .nav-cta .btn { display: inline-flex; padding: 11px 14px; }
+  .landing .nav-cta { gap: 10px; }
+  .report-label { padding: 13px 20px; }
+  .report-verdict { padding: 20px; }
+  .report-verdict h2 { font-size: 27px; }
+  .report-body { padding: 20px; }
+  .report-prices > div { padding: 14px; }
+  .modes h2 { padding: 22px 20px 0; }
+  .modes section { padding: 20px; }
+  .cases { gap: 5px; }
+  .landing .links { gap: 14px 24px; }
+}
+@media (max-width: 340px) {
+  .landing .nav-cta .btn { display: none; }
+}

@@ -59,7 +59,7 @@
     }
   },
   "description": "Public summary of the frozen judge benchmark. Labels are ground truth about each run artifact, authored from run semantics, never copied from judge output. Case bodies are not published; per-class metrics, the misses by class, and the run history are.",
-  "engineCommit": "f6529f8",
+  "engineCommit": "6f97a5f",
   "evaluatedAt": "2026-07-29T14:57:32.792Z",
   "history": [
     {
@@ -140,7 +140,7 @@
   ],
   "notes": [
     "Gate floors: app_bug recall and confirmed_pass recall must be 1.0 or the evaluation fails. A missed real bug or a guessed pass is the error class treated as unacceptable.",
-    "false_positive recall is 0.3333: 4 artifacts that a human labelled as false positives were classified as app_bug (3), inconclusive (1) and routed to review. The miss direction is safe; the cost is triage time.",
+    "false_positive recall is 0.3333: 4 artifacts that a human labelled as false positives were classified as app_bug (3), inconclusive (1). No app_bug case was missed; the cost is triage time.",
     "History rows whose suite fingerprint differs from the current suite are earlier, smaller suites and are not comparable.",
     "This file is generated from the engine evaluation output by qa-forge-core CI on every merge to main; evaluatedAt is the freshness of the underlying evaluation."
   ],

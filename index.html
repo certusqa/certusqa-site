@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CertusQA — Tests That Evolve With Your App</title>
-<meta name="description" content="A standalone agentic GenAI QA platform for SaaS teams. We write your automated regression suite, run it on every deploy, and repair it when your UI changes. A real regression is reported, never rewritten. No existing tests required." />
+<title>CertusQA — Catch regressions before your customers do</title>
+<meta name="description" content="CertusQA builds and maintains Playwright tests for your critical SaaS workflows. Run them before deploy and see what broke, what the test expected, and whether the release needs review." />
 <meta name="theme-color" content="#0B1220" />
 <link rel="icon" type="image/svg+xml" href="assets/certusqa-icon-mark-dark.svg" />
 <link rel="icon" type="image/png" href="assets/certusqa-icon-mark.png" />
@@ -12,18 +12,19 @@
 
 <!-- Open Graph / social -->
 <meta property="og:type" content="website" />
-<meta property="og:title" content="CertusQA — Tests That Evolve With Your App and Reveal Your Bugs" />
-<meta property="og:description" content="We write your automated regression suite, run it on every deploy, and repair it when your UI changes. A real regression is reported, never rewritten. No existing tests required." />
+<meta property="og:title" content="CertusQA — Catch regressions before your customers do" />
+<meta property="og:description" content="CertusQA builds and maintains Playwright tests for your critical SaaS workflows. Run them before deploy and see what broke, what the test expected, and whether the release needs review." />
 <meta property="og:url" content="https://www.certusqa.com/" />
 <meta property="og:image" content="https://www.certusqa.com/assets/certusqa-icon-mark.png" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="CertusQA — Tests That Evolve With Your App and Reveal Your Bugs" />
-<meta name="twitter:description" content="We write your automated regression suite, run it on every deploy, and repair it when your UI changes. A real regression is reported, never rewritten. No existing tests required." />
+<meta name="twitter:title" content="CertusQA — Catch regressions before your customers do" />
+<meta name="twitter:description" content="CertusQA builds and maintains Playwright tests for your critical SaaS workflows. Run them before deploy and see what broke, what the test expected, and whether the release needs review." />
 
 <link rel="stylesheet" href="assets/fonts.css" />
 <link rel="stylesheet" href="assets/styles.css" />
+<link rel="stylesheet" href="assets/landing.css" />
 </head>
-<body>
+<body class="landing">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ================= NAV ================= -->
@@ -35,14 +36,14 @@
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#how">How it works</a>
-      <a href="#showcase">Walkthrough</a>
+      <a href="#showcase">See it run</a>
       <a href="#proof">Proof</a>
       <a href="docs/">Docs</a>
       <a href="deployshield.html">DeployShield</a>
     </nav>
     <div class="nav-cta">
       <div class="cta" data-cta data-source="home-nav">
-        <a class="btn btn-primary" data-lead="demo" href="https://tally.so/r/MePK9X">Book a Demo</a>
+        <a class="btn btn-primary" data-lead="demo" href="https://tally.so/r/MePK9X">Book a demo</a>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
@@ -57,288 +58,218 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="category-tag">Standalone Agentic GenAI QA Platform for SaaS Teams</span>
-      <!-- H1 kept per owner selection -->
-      <h1>Tests That Evolve With Your App <span class="accent">and Reveal Your Bugs.</span></h1>
-      <p class="subhead">We write your automated regression suite, run it on every deploy, and repair it when your UI changes. A real regression is reported, never rewritten. No existing tests required.</p>
+      <h1>Catch regressions before your customers do.</h1>
+      <p class="subhead">CertusQA builds and maintains Playwright tests for your critical SaaS workflows. Run them before deploy and see what broke, what the test expected, and whether the release needs review.</p>
       <div class="cta" data-cta data-source="home-hero">
         <div class="hero-actions">
-          <a class="btn btn-primary" data-lead="demo" href="https://tally.so/r/MePK9X">Book a 30-min demo</a>
-          <a class="btn btn-ghost" href="#showcase">Watch the 45-second walkthrough</a>
+          <a class="btn btn-primary btn-lg" data-lead="demo" href="https://tally.so/r/MePK9X">Book a 30-minute demo</a>
+          <a class="btn btn-ghost btn-lg" href="#live-run">See a regression caught</a>
         </div>
       </div>
-      <p class="hero-trust">No existing tests needed · Specs live in your repo · Gate starts in report-only · Verify every number yourself</p>
+      <p class="hero-note">No existing tests needed. Your tests live in your repo. You decide when the gate can block a release.</p>
     </div>
 
+    <!-- Every value below comes from showcase/live-ae/triage-report.json -->
+    <article class="report" aria-labelledby="report-verdict">
+      <p class="report-label">Sandbox demo · injected price change</p>
+      <div class="report-verdict">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12h9"/></svg>
+        <h2 id="report-verdict">Deploy blocked</h2>
+      </div>
+      <div class="report-body">
+        <p class="report-finding">The cart total no longer matches unit price × quantity.</p>
+        <dl class="report-prices">
+          <div><dt>Expected price</dt><dd>Rs. 500</dd></div>
+          <div class="is-observed"><dt>Observed price</dt><dd>Rs. 250</dd></div>
+        </dl>
+        <p class="report-next"><b>What to do:</b> treat it as an application defect, and leave the test as it is until product confirms a new price.</p>
+        <p class="links"><a class="link" href="showcase/live-ae/triage-report.json">Open the original report (JSON)</a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= MEASURED PROOF ================= -->
+<!-- Counts come from showcase/evidence/golden-eval.json: 37 cases, 33 correct, app_bug 7/7, 4 misses. -->
+<section class="measured" id="proof">
+  <div class="wrap split">
+    <div class="split-copy">
+      <h2>Caught all 7 regressions in a <span class="nowrap">37-case,</span> hand-labelled sandbox evaluation.</h2>
+      <p>Four false positives were misread: three as bugs, one as inconclusive. That costs review time. None of them was a missed regression.</p>
+      <p class="links"><a class="link" href="proof/">Read the methodology and every miss</a></p>
+    </div>
     <div>
-      <div class="proof-card">
-        <div class="proof-head">
-          <span class="proof-dot"></span>
-          <span class="proof-file">triage-report.json</span>
-          <span class="proof-badge">Auto-generated</span>
+      <div class="cases" aria-hidden="true">
+        <i class="is-bug"></i><i class="is-bug"></i><i class="is-bug"></i><i class="is-bug"></i><i class="is-bug"></i><i class="is-bug"></i><i class="is-bug"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-miss"></i><i class="is-miss"></i><i class="is-miss"></i><i class="is-miss"></i>
+      </div>
+      <ul class="cases-key">
+        <li><i class="is-bug" aria-hidden="true"></i><span><b>7 regressions,</b> all caught</span></li>
+        <li><i aria-hidden="true"></i><span><b>26 other cases</b> classified correctly, such as flaky tests and broken test data</span></li>
+        <li><i class="is-miss" aria-hidden="true"></i><span><b>4 false positives</b> misread</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<!-- #loop and #engines are linked from proof/ -->
+<section class="band" id="how">
+  <div class="wrap" id="loop">
+    <div class="lead">
+      <h2>From critical flow to release decision</h2>
+    </div>
+    <ol class="flow" id="engines">
+      <li>
+        <h3>Cover your critical flows</h3>
+        <div>
+          <p>Pick the workflows that hurt most when they break, such as sign-up, checkout or billing. We write the tests, commit them to your repo, and keep them working as your UI changes.</p>
         </div>
-<div class="proof-code">{
-  <span class="k">"outcome"</span>:  <span class="r">"DEFECT_CONFIRMED"</span>,
-  <span class="k">"category"</span>: <span class="s">"FUNCTIONAL_REGRESSION"</span>,
-  <span class="k">"severity"</span>: <span class="r">"HIGH"</span>,
-  <span class="k">"expected"</span>: <span class="s">"Rs. 500"</span>,
-  <span class="k">"observed"</span>: <span class="r">"Rs. 250"</span>,
-  <span class="k">"gate"</span>:     <span class="r">"BLOCK_DEPLOY"</span>
-}</div>
-        <div class="proof-cap">Sandbox run. The Rs. 500 → Rs. 250 price drift was injected on purpose; the detection, heals, and verdict are unscripted.</div>
+      </li>
+      <li>
+        <h3>Run checks before deploy</h3>
+        <div>
+          <p>The tests run in your pipeline on every pull request. The gate starts in report-only mode, so it records a verdict and blocks nothing until you turn blocking on.</p>
+          <p><a class="link" href="docs/#verdicts">See the four verdicts</a></p>
+        </div>
+      </li>
+      <li>
+        <h3>Review failures with evidence</h3>
+        <div>
+          <p>Each failure shows what the test expected, what it found and how serious it is. An out-of-date test gets repaired. A real regression gets reported, and its test stays as strict as it was.</p>
+          <p><a class="link" href="docs/#output">See real sample output</a></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= RECORDED RUN ================= -->
+<section class="band dark on-dark" id="showcase">
+  <div class="wrap">
+    <div id="live-run">
+      <div class="lead">
+        <h2>See a regression caught</h2>
+        <p>
+          A captioned recording of a real run against
+          <a class="link" href="https://automationexercise.com/" rel="noopener noreferrer" target="_blank">automationexercise.com</a>,
+          a public practice store. We injected the price change on purpose. The detection, the repairs and the verdict are unscripted.
+        </p>
+      </div>
+      <!-- #t=54.6 opens on the cart showing Rs. 500 against a Rs. 250 total. Nothing autoplays. -->
+      <video class="run-video" controls playsinline preload="metadata" width="1280" height="720" aria-label="Recorded run: a price regression is caught and the deploy is blocked">
+        <source src="showcase/live-ae/certusqa-showcase.webm#t=54.6" type="video/webm" />
+        <track kind="captions" srclang="en" label="English" src="showcase/live-ae/captions.vtt" default />
+      </video>
+      <p class="run-note">The recording opens at the moment the regression is caught. Scrub back to watch from the start.</p>
+      <p class="links">
+        <a class="link" href="showcase/live-ae/player">Open the player with transcript</a>
+        <a class="link" href="showcase/live-ae/exec-narrative.md">Read the voiceover script</a>
+        <a class="link" href="showcase/live-ae/triage-report.json" download="certusqa-triage-report.json">Download the report</a>
+        <a class="link" href="showcase/">Try the 45-second interactive walkthrough</a>
+        <a class="link" href="https://tally.so/r/MePK9X?source=home-showcase&path=demo" rel="noopener">Book a live sandbox demo</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIMITS + OWNERSHIP ================= -->
+<section class="band">
+  <div class="wrap split">
+    <div class="split-copy">
+      <h2>It fixes the test, never the verdict.</h2>
+      <p>Self-repairing tests are only useful if you know where the repairs stop.</p>
+    </div>
+    <div class="facts">
+      <div>
+        <h3>Repaired for you</h3>
+        <p>Moved buttons, renamed labels, changed flows and timing races. Two attempts at most, then a person decides.</p>
+      </div>
+      <div>
+        <h3>Reported, never rewritten</h3>
+        <p>Real regressions and broken test data.</p>
+      </div>
+      <div>
+        <h3>No forcing a test green</h3>
+        <p>A static check on every proposed repair rejects a loosened match or a downgraded visibility check. It is a fixed rule in code, not an instruction to a model.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= NO LOCK-IN ================= -->
-<section class="band">
-  <div class="wrap">
-    <div class="band-head">
+<section class="band alt">
+  <div class="wrap split">
+    <div class="split-copy">
       <h2>If you fire us, your suite still runs.</h2>
-      <p>Everything we write is standard Playwright, committed to your repo. No proprietary format. Leave anytime and keep every test.</p>
+      <p>Everything we write is standard Playwright, committed to your repo. Leave anytime and keep every test.</p>
     </div>
-    <div class="lockin-points">
-      <div class="pillar">
+    <div class="facts">
+      <div>
         <h3>Standard Playwright specs</h3>
-        <p>Your engineers can read, edit, and run them without us.</p>
+        <p>Your engineers can read, edit and run them without us.</p>
       </div>
-      <div class="pillar">
-        <h3>Lives in your repo</h3>
+      <div>
+        <h3>In your repo</h3>
         <p>Version-controlled and reviewed like the rest of your code.</p>
       </div>
-      <div class="pillar">
-        <h3>Runs on your own runner</h3>
+      <div>
+        <h3>On your own runner</h3>
         <p>Read-only until you say otherwise.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= HOW IT WORKS ================= -->
-<section class="band alt" id="how">
-  <div class="wrap" id="loop">
-    <div class="band-head">
-      <div class="tag">How it works</div>
-      <h2>From ticket to deploy verdict.</h2>
-      <p>Every run follows the same loop and ends in one deploy verdict, with evidence attached.</p>
-    </div>
-    <div class="steps steps--five" id="engines">
-      <div class="step">
-        <div class="no">01 · Write</div>
-        <h3>We author the suite. You don't need existing tests.</h3>
-        <p>A ticket or flow goes in; a runnable test spec comes out, committed to your repo.</p>
-        <div class="step-tags">
-          <span class="step-tag" title="Ticket → runnable spec → gate">Ticket-to-Gate</span>
-        </div>
-      </div>
-      <div class="step">
-        <div class="no">02 · Predict</div>
-        <h3>Run only what your change can break.</h3>
-        <p>Each PR is risk-ranked and only the affected flows run. Past regressions are always pulled back in, so a fixed bug can't ship twice.</p>
-        <div class="step-tags">
-          <span class="step-tag" title="Risk-ranked selection (e.g. 3 of 20)">Impact</span>
-          <span class="step-tag" title="Recalls past hotfixes so they can't ship twice">Regression Memory</span>
-        </div>
-      </div>
-      <div class="step">
-        <div class="no">03 · Heal</div>
-        <h3>UI changed? The test adapts mid-run.</h3>
-        <p>Drifted locators, moved flows, changed copy, and timing races are repaired during the run. Lasting locator updates stay human-gated. Two attempts maximum, then a person decides.</p>
-        <div class="step-tags">
-          <span class="step-tag" title="Guardrailed repair · selector bank · Tier-0 flywheel">Self-Healing</span>
-        </div>
-      </div>
-      <div class="step">
-        <div class="no">04 · Hunt</div>
-        <h3>Know a flaky test from a real bug.</h3>
-        <p>Real behavioral regressions are separated from flaky noise and reported, never patched over.</p>
-        <div class="step-tags">
-          <span class="step-tag" title="Catches behavioral regressions">Bug Hunter</span>
-        </div>
-      </div>
-      <div class="step">
-        <div class="no">05 · Gate</div>
-        <h3>One deploy verdict, with evidence attached.</h3>
-        <p>Clear to deploy, review, block, or not enough evidence — each backed by a Proof Artifact with root cause and severity. Starts in report-only until you trust it.</p>
-        <div class="step-tags">
-          <span class="step-tag" title="Tests mapped to requirements">Quality Gate</span>
-          <span class="step-tag" title="Evidence for every finding">Proof Artifacts</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= GUARDRAILS ================= -->
-<section class="guar-band">
+<!-- ================= EVIDENCE ================= -->
+<section class="band" id="evidence">
   <div class="wrap">
-    <div class="section-eyebrow">
-      <div class="lead">It fixes the test, never the verdict.</div>
-      <div class="sub">The interesting part of a self-healing engine is where it stops</div>
-    </div>
-    <div class="guar-tax">
-      <div class="half">
-        <span class="lab ok">Repaired automatically</span>
-        <span class="list">drifted locators · moved flows · changed copy · timing races</span>
-      </div>
-      <div class="half">
-        <span class="lab no">Reported, never rewritten</span>
-        <span class="list">real regressions · broken fixtures</span>
-      </div>
-    </div>
-    <div class="guar-row">
-      <div class="guar-item">
-        <h3>It can't force a test green.</h3>
-        <p>No loosening an exact match, no downgrading a visibility check. Enforced by a static check on the proposed diff (deterministic rules plus an AST scan, no LLM calls), not a prompt instruction.</p>
-      </div>
-      <div class="guar-item">
-        <h3>Every failure is judged, with reasoning shown.</h3>
-        <p>The Execution Judge classifies each failure; you review only what it wasn't sure about. Guessed passes go to a human and never feed what the engine learns from.</p>
-      </div>
-      <div class="guar-item">
-        <h3>Deny-by-default.</h3>
-        <p>Every capability is off until you switch it on, and every action is audited.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SHOWCASE WALKTHROUGH (kept as is) ================= -->
-<section class="band dark" id="showcase">
-  <div class="wrap">
-    <div class="band-head">
-      <div class="tag" style="color:var(--emerald-light)">See It Work</div>
-      <h2>Brittle fail → authored suite → self-heal → Proof Artifact</h2>
-      <p>A 45-second interactive walkthrough of the agentic loop — play, scrub, or jump scenes. Same flow design partners see in the live sandbox demo.</p>
-    </div>
-    <div class="showcase-frame">
-      <iframe
-        src="showcase/?embed=1"
-        title="CertusQA engine workflow — interactive 45s walkthrough"
-        loading="lazy"
-        allow="autoplay"
-      ></iframe>
-    </div>
-    <p class="showcase-note">
-      Prefer full screen?
-      <a href="showcase/">Open the walkthrough</a>
-      ·
-      <a href="https://tally.so/r/MePK9X?source=home-showcase&path=demo" rel="noopener">Book a live sandbox demo</a>
-    </p>
-
-    <div class="live-ae" id="live-run">
-      <div class="live-ae-head">
-        <div class="tag" style="color:var(--emerald-light)">Live storefront run · 9 engines</div>
-        <h3>Predict → Heal → Hunt → Gate — with on-screen voiceover</h3>
-        <p>
-          Captioned live run against
-          <a href="https://automationexercise.com/" rel="noopener noreferrer" target="_blank">automationexercise.com</a>.
-          Full-screen cards explain each engine (Impact through Governance). Pricing drift is injected on purpose so the gate is visible on a healthy site.
-        </p>
-      </div>
-      <div class="showcase-frame showcase-frame--video">
-        <iframe
-          src="showcase/live-ae/player"
-          title="CertusQA live showcase — nine engines with voiceover captions"
-          loading="lazy"
-          allow="autoplay"
-        ></iframe>
-      </div>
-      <p class="showcase-note">
-        <a href="showcase/live-ae/player">Open captioned player</a>
-        ·
-        <a href="showcase/live-ae/exec-narrative.md">Executive voiceover script</a>
-        ·
-        <a href="showcase/live-ae/triage-report.json">triage-report.json</a>
-        ·
-        Gate: <b style="color:var(--emerald-light)">BLOCK_DEPLOY</b>
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PROOF ================= -->
-<section class="band" id="proof">
-  <div class="wrap proof-grid proof-grid--single">
-    <div class="proof-copy">
-      <div class="tag">Proof, Not Promises</div>
-      <h2>Every finding ships as evidence your team can act on</h2>
-      <p>No chat message, no vibes. Each run emits a versioned Proof Artifact — JSON + Markdown — with root cause, severity, and the gate call included.</p>
-      <ul class="proof-list">
-        <li><svg viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> Real output from a sandbox bug-hunt — expected Rs. 500, observed Rs. 250 (drift injected on purpose), caught and blocked.</li>
-        <li><svg viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> From a ticket to a runnable spec to a gate verdict — authored, run, and blocked automatically.</li>
-        <li><svg viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> Past regression recalled on a later PR — forced back into the run and blocked again (never shipped twice).</li>
-        <li><svg viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> Deny-by-default scopes + live browser automation: agents can't soften a failing test, and every action is audited.</li>
-      </ul>
-      <p class="sandbox-line">
-        Don't want a call?
-        <a href="showcase/live-ae/triage-report.json" download="certusqa-triage-report.json">Download a real Proof Artifact</a>
-        or
-        <a href="showcase/live-ae/player">open the captioned live run</a>.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= EVIDENCE (kept as is) ================= -->
-<section class="band alt" id="evidence">
-  <div class="wrap">
-    <div class="band-head">
-      <div class="tag">Measured, and Not</div>
-      <h2>What we've measured — and what we haven't</h2>
-      <p>The failure mode that matters isn't accuracy in aggregate. It's <em>which</em> way the misses go.</p>
+    <div class="lead">
+      <h2>What we've measured, and what we haven't</h2>
     </div>
     <div class="evid">
       <div class="yes">
-        <h4>Measured</h4>
+        <h3>Measured</h3>
         <ul>
-          <li><b>Zero real regressions missed.</b> On 37 hand-labelled failures, all 7 genuine bugs were caught — that's the error class we treat as unacceptable.</li>
-          <li><b>4 misses, all in the safe direction.</b> False positives escalated for review. Cost: a triage hour, never a shipped bug.</li>
-          <li>Labelled by hand, not by the model it grades. The set is frozen; the per-class breakdown, the four misses and the run history are published on the <a href="proof/">evidence page</a>, with the judge and engine commit that produced them.</li>
+          <li><b>No regressions missed.</b> All 7 in the 37-case set were caught. A miss is the error we treat as unacceptable.</li>
+          <li><b>4 false positives misread.</b> Three were called bugs and one inconclusive.</li>
+          <li><b>Labelled by hand,</b> not by the model being graded. The <a class="link" href="proof/">evidence page</a> has the per-class results, every miss and the run history.</li>
         </ul>
       </div>
       <div class="no">
-        <h4>Not yet</h4>
+        <h3>Not yet</h3>
         <ul>
-          <li><b>No production deployment.</b> Verified in our sandbox, not on a live pipeline — which is exactly why the gate starts in report-only.</li>
-          <li><b>n=37 is small.</b> It grows from every triaged run; the set stays frozen so the score remains comparable.</li>
-          <li><b>No customer case study.</b> That's precisely what the design-partner rate buys.</li>
+          <li><b>No production deployment.</b> We have verified this in our sandbox, not on a live pipeline. That is why the gate starts in report-only mode.</li>
+          <li><b>37 cases is a small set.</b> It is frozen so that scores stay comparable.</li>
+          <li><b>No customer case study.</b> The design-partner rate exists to earn one.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= CROSS-SELL (kept as is; Terms link relative) ================= -->
-<section class="crosssell">
-  <div class="wrap crosssell-inner">
-    <div class="cs-copy">
-      Want this <span>packaged and priced</span>?
-      <div class="cs-sub">The DeployShield Suite — the same engine delivered as a managed service, with a green-build guarantee on covered flows (<a href="/terms#green-build">Terms</a>), from $3,540/mo.</div>
+<!-- ================= OFFER ================= -->
+<section class="offer">
+  <div class="wrap">
+    <div>
+      <h2>DeployShield: we run it for you</h2>
+      <p>Managed regression testing for up to 15 critical workflows. <b>$7,200/month</b> standard rate. Two design partners pay <b>$3,540/month for the first three months</b>, then the standard rate, locked for 12 months, in exchange for a short testimonial and case-study rights. <a class="link" href="/terms#green-build">Guarantee terms</a></p>
     </div>
-    <a class="btn btn-dark" href="deployshield.html">Explore the DeployShield Suite →</a>
+    <a class="btn btn-dark btn-lg" href="deployshield.html#pricing">See DeployShield pricing</a>
   </div>
 </section>
 
 <!-- ================= CTA ================= -->
-<section class="cta-band">
+<section class="closing on-dark">
   <div class="wrap">
-    <h2>See it catch a real bug in <span>30 minutes</span>.</h2>
-    <p>We run the full loop on your staging URL, or on our sandbox. You keep the report either way.</p>
+    <h2>See it catch a bug in 30 minutes.</h2>
+    <p>We run the checks on your staging URL, or on our sandbox. You keep the report either way.</p>
     <div class="cta" data-cta data-source="home-footer-band">
-      <div class="hero-actions cta-band-actions">
-        <a class="btn btn-primary" data-lead="demo" href="https://tally.so/r/MePK9X">Book your 30-min demo</a>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" data-lead="demo" href="https://tally.so/r/MePK9X">Book a 30-minute demo</a>
       </div>
     </div>
-    <p class="cta-contact">Or email <a href="mailto:hello@certusqa.com">hello@certusqa.com</a></p>
-    <p class="cta-trust-line">No credit card · No production access · Nothing to install for the demo</p>
-    <div class="partner-callout">
-      <b>Design partner spots are open.</b> $3,540/mo for the first 3 months, then $7,200/mo, rate locked for 12 months.
-      <a href="deployshield.html#pricing">See pricing</a> ·
-      <a href="/terms#green-build">Terms</a>.
-      In return, we build the production case study together.
-    </div>
+    <p class="small">No credit card, no production access, nothing to install. Or email <a class="link" href="mailto:hello@certusqa.com">hello@certusqa.com</a>.</p>
   </div>
 </section>
 
@@ -354,7 +285,7 @@
       </div>
       <div class="footer-links">
         <a href="#how">How it works</a>
-        <a href="#showcase">Walkthrough</a>
+        <a href="#showcase">See it run</a>
         <a href="#proof">Proof</a>
         <a href="docs/">Docs</a>
         <a href="deployshield.html">DeployShield Suite</a>

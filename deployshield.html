@@ -3,24 +3,25 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>DeployShield Suite — Managed QA by CertusQA</title>
-<meta name="description" content="A green 'Passed' build before production. Managed regression automation for up to 15 critical flows, CI/CD integration, and Slack/Jira alerts — no existing tests required. From $3,540/mo." />
+<title>DeployShield — Managed regression testing by CertusQA</title>
+<meta name="description" content="Managed regression testing for up to 15 critical SaaS workflows. The gate starts in report-only mode and blocks only when you enable it. $7,200/month; design partners pay $3,540/month for the first three months." />
 <meta name="theme-color" content="#0B1220" />
 <link rel="icon" type="image/svg+xml" href="assets/certusqa-icon-mark-dark.svg" />
 <link rel="icon" type="image/png" href="assets/certusqa-icon-mark.png" />
 <link rel="canonical" href="https://www.certusqa.com/deployshield" />
 
 <meta property="og:type" content="website" />
-<meta property="og:title" content="DeployShield Suite — Managed QA by CertusQA" />
-<meta property="og:description" content="Premium QA automation for SaaS startups. No existing tests required. A green build on covered flows before production — see Terms for scope and remedy." />
+<meta property="og:title" content="DeployShield — Managed regression testing by CertusQA" />
+<meta property="og:description" content="Managed regression testing for up to 15 critical SaaS workflows. The gate starts in report-only mode and blocks only when you enable it. $7,200/month; design partners pay $3,540/month for the first three months." />
 <meta property="og:url" content="https://www.certusqa.com/deployshield" />
 <meta property="og:image" content="https://www.certusqa.com/assets/certusqa-icon-mark.png" />
 <meta name="twitter:card" content="summary" />
 
 <link rel="stylesheet" href="assets/fonts.css" />
 <link rel="stylesheet" href="assets/styles.css" />
+<link rel="stylesheet" href="assets/landing.css" />
 </head>
-<body>
+<body class="landing">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ================= NAV ================= -->
@@ -37,7 +38,7 @@
       <a href="#pricing">Pricing</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-primary" href="https://tally.so/r/MePK9X?source=deployshield-1&path=design-partner" rel="noopener">Book a Spot</a>
+      <a class="btn btn-primary" href="https://tally.so/r/MePK9X?source=deployshield-1&path=design-partner" rel="noopener">Book a spot</a>
       <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
   </div>
@@ -51,44 +52,31 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="category-tag">Managed QA Automation</span>
-      <h1>A <span class="accent">Passed build</span> before production.</h1>
-      <p class="subhead">Premium QA automation for SaaS startups. <b>No existing tests required.</b> Just reliable tests that catch bugs before your users do — wired into your pipeline so broken code can't ship.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://tally.so/r/MePK9X?source=deployshield-2&path=design-partner" rel="noopener">Book a Design Partner Spot →</a>
-        <a class="btn btn-ghost" href="#included">See what's included</a>
+      <h1>Managed regression testing for up to 15 critical workflows.</h1>
+      <p class="subhead">We build and maintain Playwright tests for the workflows your customers rely on, and run them in your pipeline before deploy. No existing tests required.</p>
+      <div class="hero-actions is-plain">
+        <a class="btn btn-primary btn-lg" href="https://tally.so/r/MePK9X?source=deployshield-2&path=design-partner" rel="noopener">Book a design partner spot</a>
+        <a class="btn btn-ghost btn-lg" href="#pricing">See pricing</a>
       </div>
-      <p class="hero-trust">2 design partner spots · testimonial + case study in exchange · first suite live in a week</p>
+      <p class="hero-note"><b>$7,200/month</b> standard rate. Two design partners pay <b>$3,540/month for the first three months</b>.</p>
     </div>
 
-    <div>
-      <div class="proof-card">
-        <div class="proof-head">
-          <span class="proof-dot"></span>
-          <span class="proof-file">deploy-shield.yml</span>
-          <span class="proof-badge">Illustrative</span>
-        </div>
-<div class="proof-code"><span class="k">jobs:</span>
-  <span class="s">playwright-regression:</span>
-    <span class="k">runs-on:</span> ubuntu-latest
-    <span class="k">steps:</span>
-      - <span class="k">name:</span> Run QA Suite
-
-<span class="s">✓ 15 flows passed in 47s</span></div>
-        <div class="lifecycle-line">Every PR &nbsp;→&nbsp; <b>Run</b> · <b>Alert</b> · <b>Gate</b> · <b>Green</b></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= STATS ================= -->
-<section class="band dark">
-  <div class="wrap">
-    <div class="stat-row">
-      <div class="stat"><div class="n">15</div><div class="l">Critical flows covered</div></div>
-      <div class="stat"><div class="n">Every&nbsp;PR</div><div class="l">Pre-deploy gate</div></div>
-      <div class="stat"><div class="n">1&nbsp;wk</div><div class="l">To your first green build</div></div>
-      <div class="stat"><div class="n">24/7</div><div class="l">Automated CI runs</div></div>
+    <div class="modes">
+      <h2>You decide when the gate can block</h2>
+      <section>
+        <h3>Report-only <span>where every client starts</span></h3>
+        <ul>
+          <li>Records a verdict on every deploy</li>
+          <li>Blocks nothing</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Blocking <span>once you enable it</span></h3>
+        <ul>
+          <li>Records a verdict on every deploy</li>
+          <li class="stops">Can stop a release when a covered workflow fails</li>
+        </ul>
+      </section>
     </div>
   </div>
 </section>
@@ -96,187 +84,142 @@
 <!-- ================= HOW IT WORKS ================= -->
 <section class="band" id="how">
   <div class="wrap">
-    <div class="band-head">
-      <div class="tag">Simple Process</div>
-      <h2>How it works</h2>
-      <p>From kickoff to green builds in under a week. No complex setup, nothing for your team to install.</p>
+    <div class="lead">
+      <h2>First suite live in a week</h2>
+      <p>Your team has nothing to install.</p>
     </div>
-    <div class="steps">
-      <div class="step">
-        <div class="no">01</div>
-        <h3>Discovery Call</h3>
-        <p>We analyze your critical user flows and identify testing priorities.</p>
-        <span class="arrow">→</span>
-      </div>
-      <div class="step">
-        <div class="no">02</div>
-        <h3>Suite Setup</h3>
-        <p>We author your automated regression suite against your staging app.</p>
-        <span class="arrow">→</span>
-      </div>
-      <div class="step">
-        <div class="no">03</div>
-        <h3>CI/CD Integration</h3>
-        <p>Tests run automatically on every PR and merge as a pre-deploy gate.</p>
-        <span class="arrow">→</span>
-      </div>
-      <div class="step">
-        <div class="no">04</div>
-        <h3>Green Builds</h3>
-        <p>Ship confidently with passing builds on covered flows — <a href="/terms#green-build">scope &amp; remedy in Terms</a>.</p>
-        <span class="arrow">→</span>
-      </div>
-    </div>
+    <ol class="flow">
+      <li>
+        <h3>Choose the workflows</h3>
+        <div><p>On a discovery call we go through your product and agree which workflows to cover, up to 15.</p></div>
+      </li>
+      <li>
+        <h3>We build the suite</h3>
+        <div><p>We write the tests against your staging app and commit them to your repo.</p></div>
+      </li>
+      <li>
+        <h3>Checks run in your pipeline</h3>
+        <div><p>Tests run on every pull request and merge, through GitHub Actions or GitLab. The gate is in report-only mode, so you can see its verdicts before you rely on them.</p></div>
+      </li>
+      <li>
+        <h3>Turn on blocking when you trust it</h3>
+        <div><p>From then on, the gate can stop a release when a covered workflow fails. You can stay in report-only mode for as long as you like.</p></div>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- ================= WHAT'S INCLUDED ================= -->
 <section class="band alt" id="included">
   <div class="wrap">
-    <div class="band-head">
-      <div class="tag">Complete Package</div>
-      <h2>The DeployShield Suite</h2>
-      <p>Everything you need to ship with confidence. No partial solutions.</p>
+    <div class="lead">
+      <h2>What's included</h2>
     </div>
-    <div class="svc-features">
-      <div class="pillar">
-        <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></div>
-        <h3>Automated Suite</h3>
-        <p>Full regression coverage for up to 15 critical user flows — standard Playwright specs authored against your staging app, living in your repo. If you leave, the suite still runs.</p>
+    <div class="facts facts--two">
+      <div>
+        <h3>A regression suite you own</h3>
+        <p>Standard Playwright tests for up to 15 critical workflows, in your repo. If you leave, the suite still runs.</p>
       </div>
-      <div class="pillar">
-        <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 3v6h-6"/></svg></div>
-        <h3>CI/CD Integration</h3>
-        <p>Native GitHub Actions or GitLab integration. Tests run on every PR, every merge.</p>
+      <div>
+        <h3>A pre-deploy gate</h3>
+        <p>One verdict before each deploy, with the evidence behind it. It ships in report-only mode, and you enable blocking.</p>
       </div>
-      <div class="pillar">
-        <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
-        <h3>Instant Alerts</h3>
-        <p>Slack &amp; Jira notifications with video replays, screenshots, and full error context.</p>
+      <div>
+        <h3>Alerts with context</h3>
+        <p>Slack and Jira notifications with the video, screenshots and full error for each failure.</p>
       </div>
-      <div class="pillar">
-        <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <h3>Pre-Deploy Gate</h3>
-        <p>A red gate means do not deploy covered flows. It ships in <b>report-only</b> — recording a verdict on every deploy and blocking nothing — until you decide to turn enforcement on.</p>
+      <div>
+        <h3>Ongoing maintenance</h3>
+        <p>We update tests as your UI changes, and a person reviews every flagged run. A real regression is reported to you, and its test is never loosened to pass.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= GUARANTEE ================= -->
-<section class="guar-band">
-  <div class="wrap">
-    <div class="section-eyebrow">
-      <div class="lead">The suite maintains itself — within limits we can state plainly</div>
-      <div class="sub">Your product changes every sprint. The tests keep up, without quietly going soft.</div>
+<!-- ================= GUARANTEE (wording follows terms.html section 3) ================= -->
+<section class="band">
+  <div class="wrap split">
+    <div class="split-copy">
+      <h2>What the green-build guarantee covers</h2>
+      <p>It applies to the gate on your covered workflows. It is not a promise that your application has no bugs.</p>
+      <p class="links"><a class="link" href="/terms#green-build">Read the full scope and remedy</a></p>
     </div>
-    <div class="guar-row">
-      <div class="guar-item">
-        <h3>It fixes the test, never the verdict.</h3>
-        <p>Drifted locators, moved flows, changed copy and timing races are repaired for you. A real regression or a broken fixture is reported and left alone — never rewritten.</p>
+    <div class="facts">
+      <div>
+        <h3>When it applies</h3>
+        <p>Your staging environment is available and stable, and you tell us about intentional product changes that would invalidate covered tests.</p>
       </div>
-      <div class="guar-item">
-        <h3>It cannot force a test green.</h3>
-        <p>No loosening an exact match, no downgrading a visibility check. That's <b>a static check on the proposed diff, not a prompt instruction</b> — deterministic rules plus an AST scan, no LLM calls. Two attempts, then it asks a person.</p>
+      <div>
+        <h3>What happens to a failure</h3>
+        <p>If the test is out of date, we repair it. If the application is broken, we report the defect for your team to fix.</p>
       </div>
-      <div class="guar-item">
-        <h3>Your code never leaves your infra.</h3>
-        <p>Runs on your own pipeline. Read-only until you say otherwise. Every capability is denied by default and switched on deliberately.</p>
+      <div>
+        <h3>The remedy</h3>
+        <p>We restore the gate on covered workflows within the maintenance SLA in your Client Agreement. Liability is capped as stated there.</p>
       </div>
-    </div>
-    <div class="guar-tax">
-      <div class="half">
-        <span class="lab ok">Repairs automatically</span>
-        <span class="list">drifted locators · moved flows · changed copy · timing races</span>
-      </div>
-      <div class="half">
-        <span class="lab no">Reports only</span>
-        <span class="list">real regressions · broken fixtures</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= DESIGN PARTNER PROGRAM ================= -->
-<section class="band" id="trusted">
-  <div class="wrap">
-    <div class="band-head">
-      <div class="tag">Design Partner Program</div>
-      <h2>Be one of our first two design partners</h2>
-      <p>We're onboarding our first cohort now — intro pricing in exchange for a short testimonial and case-study rights once the suite is catching real regressions. No fabricated logos, no borrowed proof.</p>
-    </div>
-    <div class="testimonials">
-      <div class="tcard">
-        <p><b>Intro pricing.</b> $3,540/mo for your first 3 months, then $7,200/mo — rate locked for 12 months.</p>
-        <div class="who">2 spots</div>
-      </div>
-      <div class="tcard">
-        <p><b>First suite live in a week.</b> We author your critical flows against staging and wire the pre-deploy gate.</p>
-        <div class="who">Week one</div>
-      </div>
-      <div class="tcard">
-        <p><b>Fair exchange.</b> A short testimonial + case-study rights — only once you've seen it block a real bug.</p>
-        <div class="who">In exchange</div>
-      </div>
-    </div>
-    <div class="trusted">
-      <span>Built for Series A+ Startups</span>
-      <span>B2B SaaS</span>
-      <span>Fintech</span>
-      <span>Developer Tools</span>
     </div>
   </div>
 </section>
 
 <!-- ================= PRICING ================= -->
+<!-- #trusted was the design partner section; the offer now sits with the price -->
 <section class="band alt" id="pricing">
-  <div class="wrap">
-    <div class="band-head">
-      <div class="tag">Simple, Transparent Pricing</div>
-      <h2>One package. Everything included.</h2>
-      <p>No partial solutions, no surprises.</p>
+  <div class="wrap" id="trusted">
+    <div class="lead">
+      <h2>One package, two rates</h2>
+      <p>Both rates include the full DeployShield scope.</p>
     </div>
-    <div class="pricing">
-      <div class="plan-tag">Flagship Package</div>
-      <h3>DeployShield Suite</h3>
-      <div class="plan-desc">Complete QA automation. Nothing to install.</div>
-      <div class="price">$7,200<span>/mo</span></div>
-      <div class="cancel">Cancel anytime · 30-day notice</div>
-      <ul>
-        <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> Automated regression suite (15 flows)</li>
-        <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> Gate starts in report-only — you decide when it blocks</li>
-        <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> CI/CD pre-deploy gate + maintenance</li>
-        <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> Slack &amp; Jira alerting</li>
-        <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> Video &amp; screenshots on failure</li>
-        <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> Test maintenance &amp; updates</li>
-        <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> Human review on every flagged run</li>
-      </ul>
-      <a class="btn btn-primary" href="https://tally.so/r/MePK9X?source=deployshield-3&path=design-partner" rel="noopener">Book a Design Partner Spot →</a>
-      <div class="partner-note">Design partner offer (2 spots): <b>$3,540/mo</b> for your first 3 months, then $7,200/mo — <b>rate locked for 12 months</b>. Full DeployShield scope. In exchange: a short testimonial + case-study rights.</div>
+    <div class="plan">
+      <div class="plan-rates">
+        <div class="rate">
+          <h3>Standard rate</h3>
+          <div class="amount">$7,200<span>/month</span></div>
+          <p class="term">Cancel anytime with 30 days' notice.</p>
+        </div>
+        <div class="rate">
+          <h3>Design-partner rate</h3>
+          <div class="amount">$3,540<span>/month</span></div>
+          <p class="term">For the first three months, then $7,200/month, locked for 12 months.</p>
+          <p>Limited to two clients. In exchange, you give us a short testimonial and case-study rights once the suite is catching real regressions.</p>
+          <a class="btn btn-primary btn-lg" href="https://tally.so/r/MePK9X?source=deployshield-3&path=design-partner" rel="noopener">Book a design partner spot</a>
+        </div>
+      </div>
+      <div class="plan-scope">
+        <h3>Included at both rates</h3>
+        <ul>
+          <li>Regression suite for up to 15 workflows</li>
+          <li>Pre-deploy gate in your CI/CD pipeline</li>
+          <li>Report-only until you enable blocking</li>
+          <li>Slack and Jira alerts</li>
+          <li>Video and screenshots on failure</li>
+          <li>Test maintenance and updates</li>
+          <li>Human review on every flagged run</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= CROSS-SELL to platform ================= -->
-<section class="crosssell">
-  <div class="wrap crosssell-inner">
-    <div class="cs-copy">
-      Want the <span>autonomous, self-healing</span> engine behind it?
-      <div class="cs-sub">CertusQA — the Standalone Agentic GenAI QA Platform that predicts, heals, hunts &amp; decides.</div>
+<!-- ================= PROOF + PLATFORM ================= -->
+<section class="offer">
+  <div class="wrap">
+    <div>
+      <h2>Check our work first</h2>
+      <p>We have no customer case study yet, so we publish the evidence we do have: a <a class="link" href="index.html#live-run">recorded sandbox run</a>, the <a class="link" href="proof/">37-case evaluation, misses included</a>, and the <a class="link" href="docs/">gate documentation</a>.</p>
     </div>
-    <a class="btn btn-dark" href="index.html">Explore the Platform →</a>
+    <a class="btn btn-dark btn-lg" href="index.html">See how CertusQA works</a>
   </div>
 </section>
 
 <!-- ================= CTA ================= -->
-<section class="cta-band">
+<section class="closing on-dark">
   <div class="wrap">
-    <h2>Ready for <span>green builds</span>?</h2>
-    <p>Book a design partner spot. We'll review your app, identify critical flows, and have your first suite running within a week. Currently accepting 2 new partners per month.</p>
+    <h2>Start with the workflows you can't afford to break.</h2>
+    <p>We'll review your app with you, agree which workflows to cover, and have your first suite running within a week.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="https://tally.so/r/MePK9X?source=deployshield-4&path=design-partner" rel="noopener">Book a Design Partner Spot →</a>
-      <a class="btn btn-ghost" href="mailto:hello@certusqa.com">hello@certusqa.com</a>
+      <a class="btn btn-primary btn-lg" href="https://tally.so/r/MePK9X?source=deployshield-4&path=design-partner" rel="noopener">Book a design partner spot</a>
     </div>
+    <p class="small">Questions first? Email <a class="link" href="mailto:hello@certusqa.com">hello@certusqa.com</a>.</p>
   </div>
 </section>
 
